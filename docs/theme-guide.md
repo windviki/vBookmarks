@@ -96,8 +96,8 @@ advancedCss——那正是两层契约的分界线。
 默认随 shell，classic 归零贴窗缘）、`--vbm-leg-room`（搜索栏底距，与
 head-room 成对，R15-C11 起对称导出）；槽位 `--vbm-slot-guide/icon`、
 `--vbm-gap-icon`、`--vbm-gutter`、`--vbm-slot-action`；排印/动效
-`--vbm-text-sm/md/base`、`--vbm-font-ui`（UI 字体族，默认 `menu` 平台菜单
-字；CSP 下只能用本机字体名）、`--vbm-row-active-weight`（当前行标题字重，
+`--vbm-text-sm/md/base`、`--vbm-font-ui`（UI 字体族，默认 `system-ui, sans-serif` 系统
+界面字；CSP 下只能用本机字体名）、`--vbm-row-active-weight`（当前行标题字重，
 默认 500，写 400 即关闭强调）、`--vbm-dur-1/2`、`--vbm-ease`。
 
 `--vbm-text-base`（13px）是 body 的基准字号：行标题、组头、菜单项都从它
@@ -165,7 +165,7 @@ advancedCss 可依赖的结构词汇（`tests/theme-compat.test.js` 契约看守
 - 主题作者对标签可读性的**唯一义务**是 `--vbm-tag-ink`（chip 色墨里
   `--vbm-fg` 的占比，默认 50%）：暖色浅底主题（paper/solarized-light）
   覆写为 58% 以保浅 hue 的 AA。chip 文字对比度由
-  `tests/theme.test.js` 的九色 × 十一主题 × 两形态断言逐主题看守——
+  `tests/theme.test.js` 的九色 × 十三主题（十二款具体主题）× 两形态断言逐主题看守——
   自定义主题若改 `--vbm-fg`/`--vbm-bg` 大幅偏离内置值，导入预检的
   AA 报告会同时覆盖该路径。
 - tag 色不进 glow/rule/pop/breathe 任何性格通道（内容元素无性格，

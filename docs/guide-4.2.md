@@ -40,7 +40,7 @@ Type `#` in the search box to summon the **tag suggestion panel**: autocomplete 
 - Tag tokens AND freely with the field tokens: `#work site:github.com` is one query.
 - Active tokens ride the results toolbar as removable **× chips**; every result set carries a **"Narrow further:"** strip of its co-occurring tags — one click appends another AND leg, parked right under the count bar where you're already looking.
 - A `#tag` member query's group head carries a **mark all shown / unmark all** pair of directional buttons — one gesture over the whole result set.
-- A bare palette `/tag` lists your tags with counts, Enter runs the member query; the `#` panel's footer action bar (view all / new tag / manage tags) is arrow-reachable and Enter-activated — the whole panel stays pure-keyboard.
+- A bare palette `/tag` lists your tags with counts, Enter runs the member query; the `#` panel's footer action bar (new tag / manage tags) is arrow-reachable and Enter-activated — the whole panel stays pure-keyboard.
 
 The search view's **idle face** is the tag workbench: a **hot-tag rail** on top (top-8 recommendations, overflow gathered into a +N badge, an *Add tag* entry at its right end; with zero tags it's a guide row straight to creating your first) above the foldable recent-searches list. The tags you click most are the ones at hand.
 
@@ -74,9 +74,9 @@ The standalone window — previously a thin pop-out of one view — is now a ful
 - **New bookmark / New folder** buttons sit in the header, aimed at the folder the tree is focused on (falling back to your quick-add root). Dialog-first: cancel builds nothing.
 - **The wide-canvas dual column.** The canvas steps up through 1200 / 1480 px automatically (or pin it wide / full-bleed in the standalone preferences). On a wide window, a second column pins the **staging view** permanently on the right: browse any view on the left, drag tree rows straight across the gap onto it — or use the selection toolbar's *Send to staging* — and the pane updates live for bulk filing. The column's width is drag-adjustable and it collapses away when you don't need it.
 - **The window title follows the view** you're on, so a taskbar glance tells you which desk you're at.
-- **A Home dashboard** joins the rail: the day's greeting, one-tap 新建/暂存/死链扫描 actions, four counter cards (bookmarks / staging inbox / dead links / duplicates — the same numbers the rail badges use), and the newest bookmarks as ordinary rows. Make it the landing view from the standalone preferences if you like.
+- **A Home dashboard** joins the rail: the day's greeting, one-tap New / Staging / Dead-link scan actions, four counter cards (bookmarks / staging inbox / dead links / duplicates — the same numbers the rail badges use), and the newest bookmarks as ordinary rows. Make it the landing view from the standalone preferences if you like.
 - **Three row forms for the central column.** The header's **mode menu** (the current mode's icon) lists **list / compact / cards** explicitly — modes unavailable for the current view grey out, so "which view speaks which form" is visible at a glance: compact keeps one-line titles at a 28px beat; cards re-flow the flat lists (staging / recently added / Home) into a favicon-card grid — same rows, same hover buttons, same keyboard walk, only the geometry changes. Views whose rows carry toolbars (stats / dead / duplicates / tab groups) and the structural tree & search keep their own form — the mode clamps per view.
-- **A Details inspector for the right column.** The header's `[Staging | Details]` switch (or the palette's `/inspect`) re-rents the wide window's right pane: it follows whatever row has focus — tree row, search hit, staging card — and shows the full picture: big favicon, path breadcrumb, tag chips (click one to run its `#tag` search), visit count, total dwell time, dead-link verdict and staging state, with 打开 / 复制 / 编辑 / 打标签 / 送暂存 / 删除 one click away. Every action goes through the same dialogs, confirmations and undo toasts you already know — the panel never writes behind your back.
+- **A Details inspector for the right column.** The header's `[Staging | Details]` switch (or the palette's `/inspect`) re-rents the wide window's right pane: it follows whatever row has focus — tree row, search hit, staging card — and shows the full picture: big favicon, path breadcrumb, tag chips (click one to run its `#tag` search), visit count, total dwell time, dead-link verdict and staging state, with Open / Copy / Edit / Tag / Send to staging / Delete one click away. Every action goes through the same dialogs, confirmations and undo toasts you already know — the panel never writes behind your back.
 
 The keyboard follows the layout, not the other way round: the Tab ring gains a dock at the pinned staging column, and the arrow keys treat the two columns as one continuous space (the full adaptation matrix lives in `docs/keyboard-model.md`).
 
@@ -92,14 +92,14 @@ The keyboard follows the layout, not the other way round: the Tab ring gains a d
 
 One codebase, three bodies: the **popup** stays a compact 320 px glance; the **side panel** is the always-on companion; the **standalone window** is the desk. The view tab strip now grades with the body:
 
-- Popup & side panel pin the four *companion* views — Tree / Search / Tab groups / Staging — and tuck Stats / Dead / Duplicates behind a trailing `⋯` whose badge aggregates their danger counts. `Alt+number` and the palette reach everything unchanged.
+- Popup & side panel show all seven views on the tab strip by default; an opt-in option (*Collapse less-used view tabs into the … menu*, `tuckViewTabs`, off by default) tucks Stats / Dead / Duplicates behind a trailing `⋯` whose badge aggregates their danger counts. `Alt+number` and the palette reach everything unchanged.
 - The standalone rail lists all seven with labels (§2).
 
 Selection toolbars across the list views also gained **copy the selection** (titles + URLs), right next to delete.
 
 ## 5. Stats learns dwell time
 
-Visits count *opens*; 4.2 adds the time you actually spent. The service worker journals **foreground dwell time per URL** and the journal survives browser restarts, so the number is honest across sessions. The Stats view gains a dwell-time sort and a dwell pill on each row; duplicated bookmarks share their URL's total — a URL with a big dwell number and no bookmark on it is exactly the "you should bookmark this" signal. Like visit counts, dwell is local to the device and clears together with the statistics.
+Visits count *opens*; 4.2 adds the time you actually spent. The service worker journals **foreground dwell time per URL** and the journal survives browser restarts, so the number is honest across sessions. The Stats view gains a dwell-time sort and a dwell pill on each row; duplicated bookmarks share their URL's total — a URL with a big dwell number and no bookmark on it is exactly the "you should bookmark this" signal. Like visit counts, dwell is local to the device, and visits and dwell time can each be cleared independently.
 
 ## 6. The velvet visual language
 

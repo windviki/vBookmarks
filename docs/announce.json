@@ -1,9 +1,28 @@
 {
-  "version": 2,
+  "version": 5,
   "messages": [
     {
+      "id": "v424-whats-new",
+      "version": ">=4.2.4",
+      "channel": "all",
+      "once": true,
+      "display": "banner",
+      "kind": "tip",
+      "titleKey": "announceV424Title",
+      "textKey": "announceV424Text",
+      "textFallback": {
+        "en": "v4.2.4 upgrades dead-link scanning to a two-phase host-allowlist proxy flow (with cross-host redirect handling and crash cleanup), activates the idle dwell guard, adds atomic batch undo and security/privacy hardening, and trims the package by ~29%."
+      },
+      "link": [
+        {
+          "labelKey": "whatsNewChangelog",
+          "url": "https://github.com/windviki/vBookmarks/blob/master/docs/README.md#v424"
+        }
+      ]
+    },
+    {
       "id": "v420-whats-new",
-      "version": ">=4.2.0",
+      "version": ">=4.2.0 <4.2.4",
       "channel": "all",
       "once": true,
       "display": "banner",
