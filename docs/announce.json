@@ -1,9 +1,9 @@
 {
-  "version": 5,
+  "version": 6,
   "messages": [
     {
       "id": "v424-whats-new",
-      "version": ">=4.2.4",
+      "version": ">=4.2.4 <4.2.5",
       "channel": "all",
       "once": true,
       "display": "banner",

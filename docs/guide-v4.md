@@ -1,6 +1,6 @@
 # vBookmarks 4.0 Feature Guide
 
-> [中文版](guide-v4.zh.md) | Applies to 4.0.x (Chrome 114+).
+> [中文版](guide-v4.zh.md) | Applies to 4.x (Chrome 114+).
 > Covers: the view system, the full keyboard model, a per-view walkthrough, the command palette, **how to get the classic look back**, and settings backup.
 
 ## Contents
@@ -43,7 +43,7 @@
 
 ## 2. Full keyboard reference
 
-4.0 uses **one keyboard model everywhere**: the muscle memory from the tree works identically in the five other views, and the model re-flows itself over your settings — hide the tab strip, disable views or header buttons, and every key keeps working on what remains, nothing to relearn. The complete design (laws, Esc layering, the option-combination matrix) lives in [keyboard-model.md](keyboard-model.md); this section is the practical manual.
+4.0 uses **one keyboard model everywhere**: the muscle memory from the tree works identically in the six other views, and the model re-flows itself over your settings — hide the tab strip, disable views or header buttons, and every key keeps working on what remains, nothing to relearn. The complete design (laws, Esc layering, the option-combination matrix) lives in [keyboard-model.md](keyboard-model.md); this section is the practical manual.
 
 ### 2.1 Focus zones
 
@@ -78,12 +78,12 @@ Arrow keys walk the popup exactly the way the eye scans it — `↓`/`↑` move 
 | `→` | Open the row's context menu (on a tree folder: expand first) |
 | `←` | Close the context menu (on a tree folder: collapse / go to parent) |
 | `F2` | Rename / edit |
-| `Delete` | Delete — **undoable** (toast → Undo; non-empty folders ask first) |
+| `Delete` (Mac: `Cmd+Backspace`) | Delete — **undoable** (toast → Undo; non-empty folders ask first) |
 | Letters/digits | Tree & search views: type-ahead filtering (500 ms rolling buffer) |
 | `Ctrl+F` | Focus the search box |
 | `Esc` | Layered exit, see §2.4 |
 
-Inside every context menu (all seven are keyboard-bound — the separator menu's "remove separator" entry is reachable now too): `↑`/`↓` cycle through the items, `Home`/`End` jump to the first/last usable one, `→`/`Enter`/`Space` execute and close — focus returns to the owning row — and `←`/`Esc` cancel and close the same way (RTL mirrors the arrows).
+Inside every context menu (all menus are keyboard-bound — including the separator menu's "remove separator" entry): `↑`/`↓` cycle through the items, `Home`/`End` jump to the first/last usable one, `→`/`Enter`/`Space` execute and close — focus returns to the owning row — and `←`/`Esc` cancel and close the same way (RTL mirrors the arrows).
 
 ### 2.3 View-specific and jump keys
 
@@ -94,7 +94,7 @@ Inside every context menu (all seven are keyboard-bound — the separator menu's
 | `M` | Dead links | Toggle a **dead mark** (the red ✕ syncs across all views) |
 | `M` | Search (a row focused) | Toggle the focused row's **tag mark** — the mark-visibility hover button's keyboard twin |
 | `Alt+1…7` | Anywhere outside open dialogs/palette | Jump to the Nth visible view (`Ctrl/Cmd+1…7` is the legacy twin — works on Chrome's popup/panel, but Edge reserves `Ctrl+1…8` for browser-tab switching) |
-| `Delete` | Tab groups | Close the focused tab (or the selection) — confirm-gated, a tab close has no undo |
+| `Delete` / `Cmd+Backspace` (Mac) | Tab groups | Close the focused tab (or the selection) — confirm-gated, a tab close has no undo |
 | `Ctrl/Cmd+K` | In the popup | Command palette |
 | `Ctrl/Cmd+Shift+K` | Global (any page) | Raise the popup with the palette open |
 | `Ctrl/Cmd+D` | In the popup | Quick-add the current page (opens the edit dialog if already bookmarked) |
@@ -110,11 +110,14 @@ View switches work even while the search/filter box has focus — only a modal d
 `Esc` always peels exactly one layer, never everything:
 
 ```
-open dropdown (close it, focus back to the trigger) → context menu
-             → banner (dismiss = "Later") → command palette
-             → view-level action (Dead: pause/resume the scan;
-             Tab groups/Dead/Duplicates: exit selection mode) → clear the search query
-             → back to the tree → close the popup
+open dropdown / tag suggest panel → dialogs → context menu → command palette
+             → passive banner (dismiss = "Later" / session ×)
+             → floating inspector card (narrow standalone)
+             → view-level transient (cut clipboard; Tab groups/Dead/Duplicates/Stats:
+             clear instant filter, then exit selection mode; Dead: proxy panel /
+             marked banner / pause-resume scan; Search: selection / tag rail;
+             Staging: selection / guide banner) → expanded `+n` chips
+             → clear the search query → back to the tree → close the popup
 ```
 
 Example: one `Esc` during a dead-link scan pauses it (press again to resume) — your search query is untouched.
@@ -140,7 +143,7 @@ The classic hierarchical tree (startup view). It is where most organizing happen
 - **Top zone · recent searches** (MRU 10): each row shows the query, its result count and a relative timestamp.
   - Recorded only at meaningful moments (no prefix spam): pressing `Enter` to search, opening a result, or leaving the view.
   - **Re-run**: click, press `Enter` on a selected row, or `→` / right-click → *Search again*.
-  - **Remove**: the row's trash button (the same line-art icon as dead-link deletes, revealed on hover/focus), the `Delete` key, or the `→` context menu; the header's *Clear* wipes all.
+  - **Remove**: the row's trash button (the same line-art icon as dead-link deletes, revealed on hover/focus), the `Delete` key (Mac: `Cmd+Backspace`), or the `→` context menu; the header's *Clear* wipes all.
 - **Bottom zone · results**: leave the view and come back — the query, the results and the scroll position are **all still there**.
 - Related settings: `searchAfterEnter` (search on Enter instead of live), `searchHistoryEnabled` (off = stop recording **and wipe the stored history**).
 
@@ -176,15 +179,17 @@ The former *Recent* tab is now the **staging workbench**: a scratch desk for lin
 - **Selection mode**: `Space` on a row (or the toolbar button) starts multi-select; batch actions cover open, favorite, group, move/copy-to, copy-links, tag, delete and remove-from-staging.
 - **Shortcut bar**: a strip of favorite move-to-folder chips (editable) across the views for one-click filing.
 - **Send to staging** from the context menus, tab-groups rows, and the stats view drops anything onto the desk.
-- **Keyboard**: the same arrow / `Space` / `Esc` grammar as every other view; `Delete` removes a row from staging — with undo. Most destructive actions leave a toast with undo.
+- **Keyboard**: the same arrow / `Space` / `Esc` grammar as every other view (standalone grid cards support 2D `↑↓←→` navigation); `Delete` (Mac: `Cmd+Backspace`) removes a row from staging — with undo. Most destructive actions leave a toast with undo.
 
 ### 3.5 Stats
 
 ![Stats view](images/guide/view-stats.png)
 
 - **Where counts come from**: ① bookmarks you open from this extension (popup/panel/search/any view); ② a background collector that notices navigations to bookmarked URLs from anywhere else — deduplicated, so one open never counts twice.
-- Rows show a count pill + a relative "last visited"; sort by **count** or **recency** (persisted).
-- **Recent visits merge into one list**: with history on, bookmarked history rows merge into the main list wearing a solid ★ and their visit count in the pill; the toolbar's **Show unbookmarked** checkbox (`statsShowUnbookmarked`) brings in the rest — one-click ☆ files them, counts come from live visit stats. The row end reads right-to-left: star → count pill → time. First use requests the optional `history` permission — decline and history rows simply never appear.
+- Rows show a count pill, foreground **dwell time** pill, and a relative "last visited"; sort by **count**, **recency**, or **dwell time** (persisted).
+- **Instant filter**: the filter box narrows stats rows by title/URL as you type in both idle and selection modes; `Esc` clears it.
+- **Selection mode**: multi-select rows for batch open, favorite/unfavorite, staging, copy links, **batch tagging** (on bookmarked rows; history-only selections keep the tag button disabled), and delete.
+- **Recent visits merge into one list**: with history on, bookmarked history rows merge into the main list wearing a solid ★ and their visit count in the pill; the toolbar's **Show unbookmarked** checkbox (`statsShowUnbookmarked`) brings in the rest — one-click ☆ files them, counts come from live visit stats. The row end reads right-to-left: star → count/dwell pills → time. First use requests the optional `history` permission — decline and history rows simply never appear.
 - **Privacy switches**: turning off *visit statistics* stops all recording instantly; both the view footer and the options page have a confirm-gated *Clear statistics* button.
 
 ### 3.6 Dead links
@@ -197,9 +202,9 @@ The former *Recent* tab is now the **staging workbench**: a scratch desk for lin
 - **Live but quiet**: progress ticks repaint the list **without touching your scroll position or focus** — scrolling deep into the results mid-scan no longer snaps back to the top.
 - **Backup first**: the first visit shows a risk banner (bulk changes ahead) with a link to Chrome's own backup & restore guide; *Don't show again* silences it until the next major or minor version (patch updates stay silent), the × for the session.
 - **Dual channel**: direct fetch first; on failure your own **proxy server** (http/https/socks5) gets the final say — add it from the proxy strip above the list or in the options page's *Dead scan* group (the address is saved only after a reachability probe passes; unreachable servers are rejected). With no proxy set, the strip's hint can be dismissed with × and brought back from the options page. **Dead** (red) and **Blocked** (amber) are different badges — "down for everyone" vs "just blocked here".
-- **Filter**: All / Dead only / Blocked only, each segment with its live count (e.g. All 2 · Dead 1 · Blocked 1).
+- **Filter**: All / Dead only / Blocked only, each segment with its live count (e.g. All 2 · Dead 1 · Blocked 1), plus an **instant filter** box that narrows rows by title/URL in both idle and selection modes (`Esc` clears it).
 - **Marks**: `M` or the row button flags a link; the red ✕ follows it into the tree, search, recent and stats views. Bulk mark/unmark lives in the toolbar (confirm-gated).
-- **Selection mode**: the toolbar's *Select* swaps the idle controls for a batch bar — *All / Invert / Clear* over the filtered rows, then *Mark selected* / *Unmark selected* in one shot (no extra confirm: the explicit selection is the confirmation), or copy the selection's titles + URLs to the clipboard. `Esc` exits the mode.
+- **Selection mode**: the toolbar's *Select* swaps the idle controls for a batch bar — *All / Invert / Clear* over the filtered rows, then *Mark selected* / *Unmark selected* in one shot (no extra confirm: the explicit selection is the confirmation), **batch tagging** (*Tag selected*), staging, or copying the selection's titles + URLs to the clipboard. `Esc` exits the mode.
 
 ![Dead-link selection mode](images/guide/dead-select.png)
 - **Batch delete**: the toolbar's red *Delete all* removes every row in the current filter — the confirm shows the exact count, and under *All* that includes blocked rows (reachable through your proxy, likely still alive); Undo restores only the most recent deletion. In selection mode *Delete selected* removes just the chosen rows — both run serially through the undo chain and end in one summary toast.
@@ -214,7 +219,8 @@ The former *Recent* tab is now the **staging workbench**: a scratch desk for lin
 - **Keeper strategies** (toolbar select, six): oldest / newest / bookmark-bar / shortest title / shallowest / most-visited (live counts from the Stats view; greyed out while stats are off).
 - **Manual pinning**: the row radio or `K` — manual picks survive strategy changes.
 - **Inside an expanded group**: `Enter`/`Space` opens that copy, `←` jumps back to the group head. The group head's own context menu (right-click or `→`) offers *Clean this group* and expand/collapse.
-- **Selection mode**: the toolbar's *Select* switches to a batch bar over whole groups (*All / Invert / Clear*); *Dedup selected* cleans every chosen group after a single confirmation. `Esc` exits the mode.
+- **Instant filter**: the filter box narrows duplicate groups by title/URL as you type in both idle and selection modes (matching groups expand automatically; `Esc` clears it).
+- **Selection mode**: the toolbar's *Select* switches to a two-rung batch bar over whole groups (*All / Invert / Clear* above; *Dedup selected*, **batch tagging** (*Tag selected*), staging, and copy-links below); *Dedup selected* cleans every chosen group after a single confirmation. `Esc` exits the mode.
 
 ![Duplicates selection mode](images/guide/dupes-select.png)
 - **Preview first, execute after**: everything but the keeper renders struck-through; the group head's `✓` (*apply this group's dedup* — its tooltip names the keeper and the doomed count) or *Apply all* commits. Batch deletion runs through the **undo chain** and ends in a single summary toast.
