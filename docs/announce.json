@@ -1,6 +1,25 @@
 {
-  "version": 6,
+  "version": 7,
   "messages": [
+    {
+      "id": "v426-whats-new",
+      "version": ">=4.2.6",
+      "channel": "all",
+      "once": true,
+      "display": "banner",
+      "kind": "tip",
+      "titleKey": "announceV426Title",
+      "textKey": "announceV426Text",
+      "textFallback": {
+        "en": "v4.2.6 brings a major performance overhaul for large libraries (5,000–6,000+ bookmarks) — fast view switching, smooth scrolling, incremental tree sync, and quicker startup — plus an independent standalone sidebar toggle and per-view instant filter bar switches. Wishing you a Merry Christmas and smooth browsing!"
+      },
+      "link": [
+        {
+          "labelKey": "whatsNewChangelog",
+          "url": "https://github.com/windviki/vBookmarks/blob/master/docs/README.md#v426"
+        }
+      ]
+    },
     {
       "id": "v424-whats-new",
       "version": ">=4.2.4 <4.2.5",

@@ -109,7 +109,7 @@ vBookmarks
 
 - **单元测试**覆盖 138 个 Vitest 套件的全部模块——含钉住行对齐几何、z-index 层级表、各主题徽标对比度、以及横向滚动条防护契约（每个滚动容器裁剪 overflow-x、文本槽省略号、固定槽 flex:none、zoom 规则不改几何）的契约测试。实时用例数以 `npm run test:run` 输出（及 CI 徽章）为准。
 - **Docker harness**：零控制台错误冒烟、真实浏览器键盘/视图验证套件（tab 条键盘模型、焦点区域、头部行方向链、各视图 ↑↓ 越顶含死链视图三层工具栏、死链/重复/统计筛选工具栏、标签组视图三级嵌套、横幅键盘可达、搜索双区、逐视图渲染、面板自定义指令——186 条通过检查）、滚动条矩阵探针（屏幕分辨率 × 浏览器 zoom × 扩展内 zoom × popup 尺寸扫描，任何滚动容器无横向滚动条，暂存与标签组两个 pane 已纳入——903 条断言），以及 13 款内置主题 × 8 界面语言的截图套件（含 RTL 镜像断言）。
-- 统一语言工具（`scripts/i18n.py`）：审计、缺失报告、LLM 批量翻译、verify 门禁。基准键从 75 增至 **345**（4.2.5 起 **1,037**），43 个语种全部对齐。
+- 统一语言工具（`scripts/i18n.py`）：审计、缺失报告、LLM 批量翻译、verify 门禁。基准键从 75 增至 **345**（4.2.6 起 **1,044**），43 个语种全部对齐。
 - **CI**：GitHub Actions 在每次 push 与 PR 上跑单测、i18n 门禁与发布打包。
 - 目录结构 v4 重组：`src/`、`pages/`、`css/`、`assets/`、`scripts/`；过时产物（旧 `release/*.crx`、MV2 遗留）留存于 git 历史。
 
@@ -211,6 +211,25 @@ python3 scripts/package.py --root dist   # 对已有 dist/ 直接打 zip（不�
 
 
 # 更新日志
+
+### v4.2.6
+
+*2026-12-24*
+
+#### 新增 / 优化
+
+- **独立大屏左侧栏与各视图即时筛选栏独立开关（#80）**：将独立大屏左侧导航栏开关（`standaloneShowRail`，默认开启）与弹窗/侧边栏「显示视图标签栏」（`showViewTabs`）解耦，命令面板 `/tabs` 与设置实时同步严格按表面族生效、互不串扰；为弹窗与侧边栏的标签页组、统计、死链、重复项视图新增各自的即时筛选栏开关（默认开启，独立大屏始终保持开启），关闭时实时清空残留筛选词。
+- **大规模书签（5,000–6,000+，非实验室默认模式）视图切换性能优化**：
+  - 对非活动视图 `#views > section.view[hidden]` 改用 `content-visibility: hidden` 保留布局树与计算样式（`standalone-dual` 下的 `#view-recent` 保持 `display: none`），避免切出/切回时销毁并重建十余万 LayoutObject，使切回 5,300 行全展开书签树的点击同步耗时从 2.4–3.1s 降至 16–29ms。
+  - 重构 `badge-column.js`：隐藏列表及 `<360px` 隐藏槽位走 O(1) 快路，`getComputedStyle` 按 pill 类名每次 `fit()` 仅采样一次，并支持 `{ ul, from }` 增量分片测量，消除死链视图重入时的 6.4s 单帧卡死。
+  - 死链覆盖角标 `refreshOverlays(scope)` 支持按容器与 `{ ul, from }` 分片增量绘制并复用克隆 SVG 模板；`list-chunks.js` 新增 `pause()`/`resume()`，切出视图即暂停后台分片流；消除去重与死链激活时的冗余整树重算、存储解析与排序；缓存行日期 `Intl.DateTimeFormat`；`row-meta-fit.js` 升级为 O(1) `getElementById` 作用域发现、视口二分查找与离屏时间列宽增量缓存，并避免 `view-manager`、`favicon-enrich` 与 `list-focus` 中的隐性同步回流。
+- **独立大屏与全表面大列表滚动专项优化（`SP-1`–`SP-7`，5,000–6,000+ 行实测验收）**：
+  - 消除阻塞合成线程的常驻非被动滚轮监听（`resize.js`）、无菜单守卫的滚动关闭全文扫描（`context-menu.js`）、逐帧滚动 `scrollTop`/`elementFromPoint` 强制回流（`view-manager.js`、`tree-view.js`）及冷滚动图标回退竞态（`favicon-fallback.js` rAF 后分片），滚动主线程 JS 降幅 70%–95%、强制回流清零。
+  - 移除大列表行悬停过渡引发的 60Hz Layerize 风暴，收敛 `will-change: opacity` 仅作用于 `.view-enter`，非树隐藏视图切回 `display: none` 切断离屏 `IntersectionObserver` 泄漏，补齐分断点 `contain-intrinsic-block-size`，并修复 `virtual-list.js` 滚动锚定失控与 `ResizeObserver` 重排回声。
+- **6,000+ 真实量级全功能深度优化（默认模式全面提速，实验室开关保持手动）**：
+  - **布局、分隔条与批量动效**：注册非继承 `@property` 面板尺寸变量、以 `body::after` 拖拽遮罩替代 `body.staging-pane-resizing *` 全局通配并 rAF 节流（大屏分隔条拖拽样式重算从 82.9s 降至 8.9ms）；批量循环抑制 `flip-motion` 强制回流（暂存 400 条文件夹降 77%–88%、搜索全部暂存降 89%）；下拉关闭聚焦前置并批量化 `toolbar-fit`、`dnd`/`dnd-native` 与 `resize.js`。
+  - **树增量修补、搜索、导航与跨视图扫描收口**：打通单条书签变更的局部 DOM 修补并统一 `requestTreeRebuild` 入口消除排序/去重/删死链的双倍 6k 树重建（开检查器改名降 90%、去重降 86%–87%、批量删 50 条降 78%、排序 JS 降 81%）；为 `staging.js` 建立 O(1) 索引并按激活态门控 `vbm-staging-changed`；行级打标改走 `detail.guids` 精准收敛（单条打标降 66%–70%）；`clearMenu()` 加 O(1) 守卫且右键 6k 同域标签推荐延后至子菜单展开；移除标签页组标题更新的无作用域全树扫描（JS 降 95%）；`row-meta-fit.js` 实现严格读写分离（搜索布局数降 82%）、`badge-column.js` 接入 canvas `measureText`、`PageDown`/方向键改 O(depth) 遍历、`grid-nav` 缓存网格坐标，并补齐检查器/命令面板/四视图即时筛选防抖与就地单选切换。
+  - **非树直进延迟建树、虚拟列表升级与存储/辅助页提速**：非树启动延迟构建隐藏 `#tree`（Home/Stats/Dupes/Dead/Search 冷启降 32%–61%）；手动 `virtualScrollLab` 支持按需 `pieceAt` 渲染（5k 统计冷启降 85%、排序降 77%–84%）并修复命中 >80 条时筛选输入框销毁缺陷；`store.js` 并发冷读并合批写入；`favicon-enrich.js` 禁用态不加载缓存且不再无条件重写 `vbmFaviconIdx`（冷启存储读取降 76%）；同步提速 `options.html`（存储 IPC 从 89 降至 7）、`favicons.html`（-40%）与 `tags.html`（500 条标签点击 -34%）。
 
 ### v4.2.5
 
